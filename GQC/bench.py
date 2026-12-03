@@ -382,12 +382,14 @@ def main() -> None:
             plots.plot_assembly_error_stats(args.assembly, args.benchmark, outputdir)
             plots.plot_assembly_discrepancy_counts(args.assembly, args.benchmark,  outputdir)
             plots.plot_svcluster_align_plots(args.assembly, args.benchmark, outputfiles["alignplotdir"], refobj, mode='bench')
-        plots.run_ngax_plot(args.assembly, args.benchmark, outputdir, outputfiles["benchgenomebed"], benchparams["resourcedir"])
+        idealfile = benchparams.get("alignclusterlengths", outputfiles["benchgenomebed"])
+        plots.run_ngax_plot(args.assembly, args.benchmark, outputdir, idealfile, benchparams["resourcedir"])
         if "assemblyqv" in benchmark_stats.keys():
             assemblyqv = benchmark_stats["assemblyqv"]
         else:
             assemblyqv = "NA"
-        plots.plot_assembly_summary_stats(args.assembly, args.benchmark,  outputdir, outputfiles["benchgenomebed"], benchparams["resourcedir"], assemblyqv=assemblyqv)
+        idealfile = benchparams.get("alignclusterlengths", outputfiles["benchgenomebed"])
+        plots.plot_assembly_summary_stats(args.assembly, args.benchmark,  outputdir, idealfile, benchparams["resourcedir"], assemblyqv=assemblyqv)
 
 
 if __name__ == "__main__":

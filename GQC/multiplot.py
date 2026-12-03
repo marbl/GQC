@@ -126,7 +126,8 @@ def main() -> None:
     inputassemblies = read_input_assemblies(args)
 
     # plot input file's directory results
-    plots.plot_assembly_comparison_plots(inputassemblies, args.benchmark, benchparams["nonnseq"], outputdirname)
+    idealfile = benchparams.get("alignclusterlengths", benchparams["nonnseq"])
+    plots.plot_assembly_comparison_plots(inputassemblies, args.benchmark, idealfile, outputdirname)
 
 
 if __name__ == "__main__":

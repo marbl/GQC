@@ -29,10 +29,16 @@ against the entire benchmark reference, use an empty file.
 
 3. nonnseq: BED formatted file with all regions containing non-N
 sequence in the diploid genome. This file is used only when plotting
-NGAx statistics for the "ideal" benchmark curve in the "assemblybench"
-plotting stage.
+NGAx statistics as a fallback when no alignment cluster lengths file is
+configured.
 
-4. mononucruns: A BED formatted file of homopolymer run locations can
+4. alignclusterlengths (optional): A file containing the benchmark's
+ideal alignment-cluster lengths in the first column. Add an
+``alignclusterlengths: <filename>`` entry to ``benchconfig.txt`` to use
+these lengths for the ideal NGAx curve. If omitted, GQC retains the
+existing benchmark BED fallback.
+
+5. mononucruns: A BED formatted file of homopolymer run locations can
 be created from a genome benchmark's FASTA file using GQC's "mononucs"
 command::
 
@@ -41,7 +47,7 @@ command::
 Locations in this file that lie within non-excluded regions will be evaluated for
 homopolymer length and accuracy.
 
-5. hetsitevariants: A BED formatted file with heterozygous sites in the 
+6. hetsitevariants: A BED formatted file with heterozygous sites in the 
 diploid genome, i.e., places where the assembly's two haplotypes for an
 autosome (or chrX in females) align unambiguously but have a sequence
 difference. This file is used by GQC to distinguish between "consensus" errors
@@ -60,7 +66,7 @@ the HG002v1.1 benchmark, minimap2 was used::
 
   minimap2 -a -t2 -x asm5 $MATFASTA $PATFASTA | samtools view -O BAM | samtools sort --threads 2 -T matvspat.tmp -O bam -o matvspat.sort.bam
 
-6. matmarkerdb, patmarkerdb: To evaluate the phasing of test assembly scaffolds,
+7. matmarkerdb, patmarkerdb: To evaluate the phasing of test assembly scaffolds,
 GQC uses FASTK databases of 40-mers that are unique to one or the other haplotype
 of the genome benchmark. These databases need to be built ahead of time and 
 included in the resources directory. After installing `FASTK <https://github.com/thegenemyers/FASTK.git>`_,

@@ -12,9 +12,16 @@ readlengths <- function(sizefile) {
   return(clusterlengths)
 }
 
-readideallengths <- function(bedfile) {
-  idealdf <- read.table(bedfile)
-  idealdf$lengths <- (as.integer(idealdf$V3)-as.integer(idealdf$V2))/1000000
+readideallengths <- function(idealfile) {
+  idealdf <- read.table(idealfile, header=FALSE)
+  idealvalues <- suppressWarnings(as.numeric(idealdf[[1]]))
+  if (length(idealvalues) > 0 && all(!is.na(idealvalues))) {
+    # alignclusterlengths resources list the cluster lengths in the first column.
+    idealdf$lengths <- idealvalues/1000000
+  } else {
+    # Retain support for legacy BED inputs.
+    idealdf$lengths <- (as.integer(idealdf$V3)-as.integer(idealdf$V2))/1000000
+  }
   
   totallengths <- sum(idealdf$lengths)
   sortedlengths <- sort(idealdf$lengths, decreasing=TRUE)

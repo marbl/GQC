@@ -25,7 +25,7 @@ noncomplexcovered <- mononucsites[(mononucsites$assemblylength != -1) & (mononuc
 # Make summary plot:
 pdf(plotname, 11.0, 11.0)
 par(mfrow=c(2,2))
-assembly_ngax_plot(assemblysizefiles, assemblylabels=c("Aligned NGAx", "Contig NGx", "Scaffold NGx"), ideal=TRUE, idealname=genomename, haplotype=NA, plottitle=paste(c("Continuity stats for ", assemblyname), sep="", collapse=""))
+assembly_ngax_plot(assemblysizefiles, assemblylabels=c("Aligned NGAx", "Contig NGx", "Scaffold NGx"), ideal=TRUE, idealname=genomename, idealfile=idealfile, haplotype=NA, plottitle=paste(c("Continuity stats for ", assemblyname), sep="", collapse=""))
 
 if (length(noncomplexcovered$name) > 0) {
     mononucerrorrate <- length(consensuserrors$reflength)/length(noncomplexcovered$reflength)
